@@ -1,0 +1,25 @@
+flowchart TD
+    A["User submits calculation-related question"]
+    B["Django / Daphne Backend"]
+    C["Query Router / Query Rewriter"]
+    D["Metadata filter: contains_equation = True"]
+    E["Hybrid Search"]
+    F["Dense Search"]
+    G["ChromaDB Collection.query()"]
+    H["Filtered retrieval encounters index issue"]
+    I["ChromaDB InternalError"]
+    J["Backend request fails"]
+    K["Generic chatbot error shown to user"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+
+    I -.-> L["Error: Error executing plan:<br/>Internal error: Error finding id"]

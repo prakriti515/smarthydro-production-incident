@@ -1,0 +1,26 @@
+flowchart TB
+    U["User"] --> B["Django / Daphne Backend"]
+
+    subgraph APP["SmartHydro Application"]
+        B --> QR["Query Router"]
+        QR --> QW["Query Rewriter"]
+        QW --> HS["Hybrid Search"]
+        HS --> DS["Dense Search"]
+    end
+
+    subgraph WORKER["Background Processing"]
+        C["Celery Worker"]
+        DP["document_processor.py"]
+        C --> DP
+    end
+
+    DS --> VS["ChromaDB Vector Store"]
+    DP --> VS
+
+    subgraph STORAGE["Persistent Storage"]
+        VS --> COL["Collection: chatnhs_documents"]
+        COL --> IDX["Vector Index (HNSW)"]
+    end
+
+    NOTE["Backend and Celery containers<br/>share the ChromaDB persistent volume"]
+    NOTE -.-> VS

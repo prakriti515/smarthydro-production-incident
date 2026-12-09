@@ -1,0 +1,27 @@
+flowchart TD
+    A["User submits calculation-related question"]
+    B["Django / Daphne Backend"]
+    C["Query Router / Query Rewriter"]
+    D["Equation metadata filter disabled"]
+    E["Empty metadata filter: {}"]
+    F["Hybrid Search"]
+    G["Dense Search"]
+    H["ChromaDB Vector Store"]
+    I["Relevant documents retrieved"]
+    J["Chatbot generates response"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+
+    K["Additional safeguards:<br/>Celery concurrency reduced to 1<br/>Process-local ChromaDB query lock"]
+    K -.-> H
+
+    L["Separate configuration correction:<br/>Read-only vector store uses configured embeddings"]
+    L -.-> H
