@@ -72,7 +72,7 @@ Annual gross energy generation:
 
 Applying 2% auxiliary consumption followed by 7% transmission loss:
 
-`420.48 Ã— 0.98 Ã— 0.93 â‰ˆ 383.2 GWh/year`
+420.48 × 0.98 × 0.93 ≈ 383.2 GWh/year
 
 These calculations provided reference values for validating the expected chatbot output.
 
