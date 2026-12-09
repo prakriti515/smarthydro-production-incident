@@ -67,9 +67,8 @@ For a 100 MW plant operating at a 48% capacity factor:
 
 Annual gross energy generation:
 
-`100 Ã— 0.48 Ã— 8,760 = 420,480 MWh`
-
-`= 420.48 GWh/year`
+100 × 0.48 × 8,760 = 420,480 MWh
+420.48 × 0.98 × 0.93 ≈ 383.2 GWh/year
 
 Applying 2% auxiliary consumption followed by 7% transmission loss:
 
